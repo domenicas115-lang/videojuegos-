@@ -4,12 +4,41 @@
   <div class="logo">
     <a href="/">🎮 Juegos<span>Divertidos</span></a>
   </div>
-  <nav class="nav-links">
+
+  <button
+    type="button"
+    class="menu-toggle"
+    aria-label="Abrir menú"
+    aria-expanded="false"
+    data-menu-toggle
+  >
+    ☰
+  </button>
+
+  <nav class="nav-links" data-nav-links>
     <a href="/">Inicio</a>
     <a href="/catalogo">Catálogo</a>
     <a href="/comunidad">Comunidad</a>
+    <a href="/mapa-del-sitio">Mapa del sitio</a>
   </nav>
 </header>
+
+<script>
+  const btn = document.querySelector("[data-menu-toggle]");
+  const nav = document.querySelector("[data-nav-links]");
+
+  btn?.addEventListener("click", () => {
+    const isOpen = nav?.classList.toggle("is-open");
+    btn.setAttribute("aria-expanded", String(Boolean(isOpen)));
+  });
+
+  nav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      btn?.setAttribute("aria-expanded", "false");
+    });
+  });
+</script>
 
 <style>
   .navbar {
@@ -30,6 +59,7 @@
     color: #ffffff;
     text-decoration: none;
     letter-spacing: 1px;
+    white-space: nowrap;
   }
 
   .logo span {
@@ -47,9 +77,52 @@
     font-weight: 600;
     font-size: 1.05rem;
     transition: color 0.3s ease;
+    white-space: nowrap;
   }
 
   .nav-links a:hover {
     color: #ff4d8d;
+  }
+
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #ff4d8d;
+    border-radius: 8px;
+    padding: 0.35rem 0.7rem;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    .logo a {
+      font-size: 1.25rem;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      gap: 0.9rem;
+      background-color: #16111a;
+      padding: 1.2rem 5%;
+      border-bottom: 2px solid #ff4d8d;
+      z-index: 99;
+    }
+
+    .nav-links.is-open {
+      display: flex;
+    }
   }
 </style>
