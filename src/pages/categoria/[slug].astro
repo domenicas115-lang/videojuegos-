@@ -2,7 +2,7 @@
 import MainLayout from "../../layouts/MainLayout.astro";
 import Migas from "../../components/Migas.astro";
 import GameCard from "../../components/GameCard.astro";
-import { obtenerCategorias, obtenerJuegosPorCategoria } from "../../data/data";
+import { obtenerCategorias, obtenerJuegosPorCategoria } from "../../Data/data";
 
 export function getStaticPaths() {
   const categorias = obtenerCategorias();
